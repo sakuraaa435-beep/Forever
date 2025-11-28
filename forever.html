@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anniversary Surprise 💖</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: pink;
+    overflow-x: hidden;
+}
+
+/* Glitter */
+.glitter {
+    position: fixed;
+    top: -10px;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Popups */
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    width: 80%;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+.popup.show {
+    display: block;
+}
+.close-btn, .btn {
+    padding: 10px 20px;
+    background: #ff77b4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+/* Secret Page */
+#secretPage {
+    display: none;
+    padding: 20px;
+}
+.photo-frame {
+    width: 250px;
+    height: 330px;
+    margin: 15px auto;
+    border-radius: 15px;
+    background-size: cover;
+    background-position: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 id="typewriter">Happy Anniversary My Love 💖</h1>
+<p style="font-size:18px;">Made with love just for you ✨</p>
+
+<button class="btn" onclick="showPopup('You are my favourite human 💗')">Cute Message</button>
+<button class="btn" onclick="showPopup('Thank you for existing baby 💞')">Thank You</button>
+<button class="btn" onclick="showPopup('I’m so lucky to have you 😘')">Lucky Message</button>
+<button class="btn" onclick="showPopup('Forever is the plan 🤝')">Future</button>
+<button class="btn" onclick="openFinal()">Will you forever be mine? 💍</button>
+<button class="btn" onclick="openSecret()">Open Secret Page 💌</button>
+
+<!-- SECRET PAGE -->
+<div id="secretPage">
+    <h2>💌 My Secret Message 💌</h2>
+    <p>You are the best thing that ever happened to me.<br>
+    I love you endlessly, and I’m grateful for every moment with you 💖</p>
+
+    <div class="photo-frame" style="background-image:url('https://i.ibb.co/XrbgMxRD/compressed-1764268110409.jpg');"></div>
+</div>
+
+<!-- POPUP -->
+<div id="popupBox" class="popup">
+    <p id="popupText"></p>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+</div>
+
+<script>
+
+// Popup display
+function showPopup(msg) {
+    document.getElementById("popupText").innerHTML = msg;
+    document.getElementById("popupBox").classList.add("show");
+}
+
+function closePopup() {
+    document.getElementById("popupBox").classList.remove("show");
+}
+
+// Secret Page
+function openSecret() {
+    document.getElementById("secretPage").style.display = "block";
+}
+
+// Final Forever Popup
+function openFinal() {
+    showPopup("Of course I will baby 💗 Forever and ever 🥺💍");
+}
+
+// Hearts floating
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (20 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+// Glitter
+setInterval(() => {
+    let g = document.createElement("div");
+    g.classList.add("glitter");
+    g.style.left = Math.random() * window.innerWidth + "px";
+    g.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(g);
+    setTimeout(() => g.remove(), 5000);
+}, 150);
+
+</script>
+
+</body>
+</html>
